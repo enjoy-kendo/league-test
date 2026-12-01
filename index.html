@@ -49,8 +49,10 @@
         }
         .toggle-form-btn:hover { background-color: #23272b; }
 
-        /* 各ページコンテナの共通スタイル（画面プレビュー用：明朝体を適用） */
+        /* 各ページコンテナの共通スタイル（画面プレビュー用：明朝体を適用・PCで広がりすぎないよう制限） */
         .page { 
+            max-width: 794px; /* A4縦相当の幅に制限 */
+            box-sizing: border-box;
             margin-bottom: 20px; 
             font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
         }
@@ -78,9 +80,9 @@
         .match-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #000; text-align: center; width: 100%; pointer-events: none; font-size: 10px; }
         
         .match-list-container { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-        .print-col-1 { min-width: 50%; max-width: 50%; }
-        .print-col-2 { min-width: 44%; flex: 1; }
-        .print-col-3 { min-width: 31%; max-width: 32%; flex: 1; }
+        .print-col-1 { width: 50%; max-width: 50%; box-sizing: border-box; }
+        .print-col-2 { min-width: 44%; flex: 1; box-sizing: border-box; }
+        .print-col-3 { min-width: 31%; max-width: 32%; flex: 1; box-sizing: border-box; }
 
         .match-list-container table th,
         .match-list-container table td {
@@ -139,49 +141,6 @@
         }
 
         /* ==========================================
-            パソコン表示時（768px以上）の中央コンパクト化
-            ※印刷（@media print）やJSの動作には影響しません
-           ========================================== */
-        @media (min-width: 768px) {
-            /* 入力フォームを中央にコンパクト配置 */
-            #formArea.no-print {
-                max-width: 420px;
-                margin: 16px auto 20px auto;
-                padding: 16px 20px;
-                border: 1px solid #e0e0e0;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            }
-
-            /* 生成された対戦表・対戦順エリアも中央に収める */
-            #output .page {
-                max-width: 820px;
-                margin: 0 auto 28px auto;
-            }
-
-            /* 少人数（3〜6人）の対戦表は横幅を抑えてバランスを取る */
-            #output .page[data-n="3"] > table { max-width: 56%; }
-            #output .page[data-n="4"] > table { max-width: 64%; }
-            #output .page[data-n="5"] > table { max-width: 72%; }
-            #output .page[data-n="6"] > table { max-width: 80%; }
-
-            /* 対戦順の横並びが中央ブロック内で折り返しやすいよう調整 */
-            #output .match-list-container {
-                gap: 12px;
-            }
-            #output .print-col-1 {
-                min-width: 360px;
-                max-width: 460px;
-            }
-            #output .print-col-2 {
-                min-width: 340px;
-            }
-            #output .print-col-3 {
-                min-width: 240px;
-                max-width: none;
-            }
-        }
-
-        /* ==========================================
             完全独立した実際の印刷時の設定（@media print）
            ========================================== */
         @media print {
@@ -194,6 +153,8 @@
             @page { size: A4 portrait; margin: 2mm 5mm 1mm 5mm; }
 
             .page {
+                max-width: none !important;
+                width: 100% !important;
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
                 position: relative !important;
@@ -261,7 +222,7 @@
             .print-only { display: table-cell !important; width: 20px !important; font-size: 8px !important; padding: 0 !important; }
             .diagonal-line { background: #eee !important; background-image: linear-gradient(to top right, transparent 49%, #666 50%, #666 51%, transparent 52%) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .match-list-container { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-            .print-col-1 { min-width: 50% !important; max-width: 50% !important; }
+            .print-col-1 { width: 50% !important; min-width: 50% !important; max-width: 50% !important; }
             .print-col-2 { min-width: 44% !important; }
             .print-col-3 { min-width: 29% !important; }
 
@@ -362,9 +323,7 @@
         <h2>リーグ戦作成ツール</h2>
         <div class="form-group">
             <label>参加者名（3〜12人、改行区切り）</label>
-            <textarea id="names" placeholder="Aさん
-Bさん
-Cさん"></textarea>
+            <textarea id="names" placeholder="Aさん&#10;Bさん&#10;Cさん"></textarea>
         </div>
         <button onclick="generate()">表を作成</button>
         <div style="margin-top: 5px;">
